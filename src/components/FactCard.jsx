@@ -1,22 +1,24 @@
+import withCard from '../hocs/withCard.jsx'
+
 /**
- * Плашка с результатом: зелёный фон и текст факта.
- * Рендерится только тогда, когда есть данные (error/loading -> null).
+ * Зелёная плашка результата собрана через HOC withCard:
+ * каркас, ARIA-роль и «не показывать, если данных нет» живут в HOC,
+ * здесь — только отображение данных API на конкретную разметку.
  */
-export default function FactCard({ fact, length, endpoint }) {
-  if (!fact) {
-    return null
-  }
+const FactCard = withCard(
+  ({ fact, length, endpoint }) => {
+    if (!fact) {
+      return null
+    }
+    return {
+      badge: 'Успех · 200 OK',
+      meta: `${length} символов`,
+      text: fact,
+      source: endpoint ? `Источник: ${endpoint}` : null,
+    }
+  },
+  { variant: 'success', role: 'status', name: 'FactCard' },
+)
 
-  return (
-    <div className="card card--success" role="status">
-      <div className="card__header">
-        <span className="card__badge card__badge--success">Успех · 200 OK</span>
-        <span className="card__meta">{length} символов</span>
-      </div>
+export default FactCard
 
-      <p className="card__text">{fact}</p>
-
-      {endpoint ? <p className="card__source">Источник: {endpoint}</p> : null}
-    </div>
-  )
-}

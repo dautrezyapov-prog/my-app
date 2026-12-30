@@ -53,7 +53,7 @@ export class ApiError extends Error {
 }
 
 /** HTTP-статус считается успешным, только если он в диапазоне 2xx. */
-export function isSuccessfulStatus(status) {
+function isSuccessfulStatus(status) {
   return status >= 200 && status <= 299
 }
 

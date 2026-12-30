@@ -2,13 +2,13 @@
  * Кнопка вызова API. Пока запрос в полёте — кнопка заблокирована,
  * чтобы не запускать параллельные запросы.
  */
-export default function FetchFactButton({ onClick, loading, disabled = false }) {
+export default function FetchFactButton({ onClick, loading }) {
   return (
     <button
       type="button"
       className="btn"
       onClick={onClick}
-      disabled={loading || disabled}
+      disabled={loading}
     >
       {loading ? (
         <>

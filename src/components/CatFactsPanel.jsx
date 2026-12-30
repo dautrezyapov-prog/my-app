@@ -1,67 +1,41 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { useDispatch, useSelector } from 'react-redux'
 import {
   CAT_FACTS_ENDPOINTS,
   DEFAULT_ENDPOINT,
-  fetchRandomFact,
 } from '../api/catFactApi.js'
+import { fetchCatFact, selectFactsState } from '../slices/catFactsSlice.js'
 import FetchFactButton from './FetchFactButton.jsx'
 import FactCard from './FactCard.jsx'
 import ErrorCard from './ErrorCard.jsx'
+import withPanel from '../hocs/withPanel.jsx'
 
 /**
- * Контейнер: хранит состояние запроса (loading / data / error)
- * и решает, какую плашку показать — зелёную (данные) или красную (ошибка).
+ * Контейнер: состояние запроса (loading / data / error) живёт в Redux,
+ * компонент только диспатчит fetchCatFact и выбирает данные селектором.
+ * Каркас панели (заголовок/подзаголовок) наденет HOC withPanel —
+ * export default в конце файла.
  */
-export default function CatFactsPanel() {
+function CatFactsPanelBody() {
+  const dispatch = useDispatch()
+  const { loading, fact, error } = useSelector(selectFactsState)
   const [endpointId, setEndpointId] = useState(DEFAULT_ENDPOINT.id)
-  const [loading, setLoading] = useState(false)
-  const [fact, setFact] = useState(null)
-  const [error, setError] = useState(null)
   const abortRef = useRef(null)
 
   const endpoint =
     CAT_FACTS_ENDPOINTS.find((item) => item.id === endpointId) ?? DEFAULT_ENDPOINT
 
-  // Отменяем незавершённый запрос, если компонент размонтирован.
+  // Отменяем незавершённый thunk при размонтировании панели.
   useEffect(() => () => abortRef.current?.abort(), [])
 
-  const loadFact = useCallback(async () => {
+  const loadFact = useCallback(() => {
     abortRef.current?.abort()
-    const controller = new AbortController()
-    abortRef.current = controller
-
-    setLoading(true)
-    // Новая попытка: убираем и ошибку, и старые данные,
-    // чтобы на форме не было одновременно зелёной и красной плашки.
-    setError(null)
-    setFact(null)
-
-    try {
-      const data = await fetchRandomFact(endpoint.url, { signal: controller.signal })
-      if (controller.signal.aborted) {
-        return
-      }
-      setFact(data)
-    } catch (caught) {
-      if (caught?.name === 'AbortError') {
-        return
-      }
-      setError(caught)
-      console.error('Не удалось получить факт о коте:', caught)
-    } finally {
-      if (!controller.signal.aborted) {
-        setLoading(false)
-      }
-    }
-  }, [endpoint.url])
+    const promise = dispatch(fetchCatFact(endpoint.url))
+    abortRef.current = { abort: () => promise.abort() }
+  }, [dispatch, endpoint.url])
 
   return (
-    <section className="panel">
-      <h1 className="panel__title">Факты о котах</h1>
-      <p className="panel__subtitle">
-        Нажмите кнопку — компонент сходит в API и покажет результат в отдельной плашке.
-      </p>
-
+    <>
       <div className="panel__controls">
         <label className="field">
           <span className="field__label">Эндпоинт API</span>
@@ -95,6 +69,11 @@ export default function CatFactsPanel() {
           </p>
         ) : null}
       </div>
-    </section>
+    </>
   )
 }
+
+// Каркас section.panel + title/subtitle приходят от страницы-обёртки.
+const CatFactsPanel = withPanel(CatFactsPanelBody, { name: 'CatFactsPanel' })
+
+export default CatFactsPanel

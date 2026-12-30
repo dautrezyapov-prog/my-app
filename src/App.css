@@ -6,6 +6,123 @@
   padding: 48px 16px;
 }
 
+/* Макет: меню + контент маршрута */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 48px 16px;
+}
+
+/* Меню */
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav__brand {
+  font-weight: 700;
+}
+
+.nav__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.nav__link:hover {
+  color: var(--primary);
+}
+
+.nav__link--active {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.nav__user {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.nav__user--guest {
+  font-style: italic;
+}
+
+.nav__logout {
+  font: inherit;
+  font-size: 13px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.nav__logout:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* Ссылки главной */
+.home__links {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.home__link {
+  color: var(--primary);
+}
+
+/* Формы */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field__input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--text);
+}
+
+.field__input:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.35);
+  outline-offset: 1px;
+}
+
 .panel {
   width: 100%;
   max-width: 640px;
