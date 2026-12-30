@@ -1,11 +1,7 @@
 import { createAsyncThunk, createSlice } from '@reduxjs/toolkit'
 import { fetchRandomFact } from '../api/catFactApi.js'
 
-/**
- * Запрос факта переехал в Redux: createAsyncThunk оборачивает
- * fetchRandomFact() из API-слоя и поддерживает отмену через abort controller
- * (условие dispatch-abortRejectWithValue).
- */
+// Запрос факта в Redux; отмена — через signal от dispatch(...).abort().
 export const fetchCatFact = createAsyncThunk(
   'facts/fetchCatFact',
   async (url, { signal, rejectWithValue }) => {

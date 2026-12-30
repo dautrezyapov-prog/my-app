@@ -1,10 +1,6 @@
 import withCard from '../hocs/withCard.jsx'
 
-/**
- * Зелёная плашка результата собрана через HOC withCard:
- * каркас, ARIA-роль и «не показывать, если данных нет» живут в HOC,
- * здесь — только отображение данных API на конкретную разметку.
- */
+// Зелёная плашка факта: каркас и скрытие без данных — в withCard.
 const FactCard = withCard(
   ({ fact, length, endpoint }) => {
     if (!fact) {

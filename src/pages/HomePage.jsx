@@ -39,10 +39,6 @@ function HomeBody() {
   )
 }
 
-/**
- * Главная построена на том же HOC withPanel, что и фактовые страницы:
- * каркас панели не дублируется, отличаются только title/subtitle и контент.
- */
 const HomePage = withPanel(HomeBody, { name: 'HomePage' })
 
 export default HomePage

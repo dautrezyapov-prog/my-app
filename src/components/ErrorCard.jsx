@@ -1,11 +1,7 @@
 import { ApiError } from '../api/catFactApi.js'
 import withCard from '../hocs/withCard.jsx'
 
-/**
- * Красная плашка ошибки — тот же withCard, что и FactCard:
- * каркас и ранний возврат null общие, отличается только
- * извлечение текста из ApiError/обычной Error и подпись бейджа.
- */
+// Красная плашка ошибки: тот же withCard, свой только текст из ApiError/Error.
 const ErrorCard = withCard(
   ({ error, endpoint }) => {
     if (!error) {

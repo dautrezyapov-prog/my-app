@@ -1,13 +1,10 @@
 /**
- * HOC «Panel»: общий каркас панели (section.panel -> заголовок -> подзаголовок
- * -> children). Раньше этот каркас был зашит прямо в CatFactsPanel; теперь его
- * переиспользуют обе фактовые страницы и страница 404 со своими title/subtitle.
+ * HOC панели: section.panel -> title -> subtitle -> children.
+ * Общий каркас для всех страниц.
  *
  * @param {Function} Wrapped - контент панели.
  * @param {Object} [options]
- * @param {string} [options.name] - имя результата обёртки: оно попадает в
- *        displayName и в `export default <Имя>`, чтобы React Fast Refresh
- *        видел именованный компонент (анонимный экспорт ломает hot reload).
+ * @param {string} [options.name] - имя для displayName и Fast Refresh.
  */
 export default function withPanel(Wrapped, { name } = {}) {
   function PanelHOC({ title, subtitle, children, ...rest }) {

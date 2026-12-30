@@ -9,7 +9,7 @@ const LINKS = [
   { to: '/register', label: 'Регистрация' },
 ]
 
-/** Верхнее меню: ссылки маршрутизации + состояние демо-авторизации. */
+// Верхнее меню: ссылки маршрутов + состояние авторизации.
 export default function NavBar() {
   const dispatch = useDispatch()
   const navigate = useNavigate()

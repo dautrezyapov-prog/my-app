@@ -3,13 +3,12 @@ import { useSelector } from 'react-redux'
 import { selectCurrentUser } from '../slices/authSlice.js'
 
 /**
- * HOC «RequireAuth»: пускает на страницу только авторизованных.
- * Гость получает редирект на /login, а location.state.from — чтобы после
- * логина вернуть его на исходную страницу.
+ * HOC доступа: пускает только авторизованных, гостя уводит на /login
+ * и передаёт location.state.from, чтобы вернуть его после входа.
  *
  * @param {Function} Wrapped - защищаемая страница.
  * @param {Object} [options]
- * @param {string} [options.name] - имя результата для devtools / Fast Refresh.
+ * @param {string} [options.name] - имя для devtools / Fast Refresh.
  */
 export default function requireAuth(Wrapped, { name } = {}) {
   function RequireAuthHOC(props) {

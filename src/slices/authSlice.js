@@ -1,16 +1,13 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-/**
- * Демо-авторизация: «бэкенда» нет, поэтому пользователя валидируем на клиенте
- * и храним только { username } в памяти store (сбрасывается при перезагрузке).
- */
+// Демо-авторизация без бэкенда: валидация на клиенте, в store только { username }.
 const MIN_PASSWORD_LENGTH = 4
 
 const authSlice = createSlice({
   name: 'auth',
   initialState: {
     user: null, // { username } | null
-    error: null, // текст ошибки для красной плашки формы
+    error: null, // текст ошибки для плашки формы
     pending: false,
   },
   reducers: {
@@ -26,10 +23,6 @@ const authSlice = createSlice({
     loginFailed(state, action) {
       state.pending = false
       state.error = action.payload
-    },
-    registerRequested(state) {
-      state.pending = true
-      state.error = null
     },
     registerSucceeded(state, action) {
       state.pending = false
@@ -48,15 +41,12 @@ export const {
   loginRequested,
   loginSucceeded,
   loginFailed,
-  registerRequested,
   registerSucceeded,
   logout,
 } = authSlice.actions
 
-/**
- * Т thunk-подобный экшен (без createAsyncThunk: сервера нет, только свои проверки).
- * Возвращает true/false — страницу это использует, чтобы сделать <Navigate>.
- */
+// Клиентская валидация: dispatch этих экшенов возвращает true/false —
+// по этому результату HOC withAuthForm делает <Navigate>.
 export const submitLogin =
   ({ username, password }) =>
   (dispatch) => {
@@ -77,7 +67,7 @@ export const submitLogin =
 export const submitRegister =
   ({ username, email, password, passwordRepeat }) =>
   (dispatch) => {
-    dispatch(registerRequested())
+    dispatch(loginRequested())
     const login = (username || '').trim()
     if (login.length < 3) {
       dispatch(loginFailed('Имя пользователя — минимум 3 символа.'))

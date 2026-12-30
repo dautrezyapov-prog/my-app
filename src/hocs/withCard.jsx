@@ -1,20 +1,15 @@
 import { createElement } from 'react'
 
 /**
- * HOC «Card»: убирает дублирование между FactCard и ErrorCard.
+ * HOC плашки — общий каркас для FactCard и ErrorCard:
+ * div.card.card--{variant}[role] -> бейдж -> текст -> источник,
+ * плюс ранний return null. Компоненту остаётся вернуть содержимое.
  *
- * Обе плашки — это один и тот же каркас:
- *   div.card.card--{variant}[role] -> header с бейджем -> текст -> строка источника.
- * HOC забирает каркас и ранний `return null` себе, а компоненту оставляет
- * только то, что у него по-настоящему своё: откуда брать текст и как
- * подписать бейдж.
- *
- * @param {Function} mapProps - (props) => ({ visible, text, badge, meta, source }) | null.
- *        Возврат null/to falsy означает «плашку не показывать».
+ * @param {Function} mapProps - (props) => { text, badge, meta, source } | null; null — не показывать.
  * @param {Object} config
  * @param {'success'|'error'} config.variant - цвет модификатора .card--*.
- * @param {string} config.role - ARIA-роль плашки ('status' | 'alert').
- * @param {string} [config.name] - имя для devtools (по умолчанию имя Wrapped).
+ * @param {string} config.role - ARIA-роль ('status' | 'alert').
+ * @param {string} [config.name] - имя для devtools.
  */
 export default function withCard(mapProps, { variant, role, name } = {}) {
   function CardHOC(props) {

@@ -10,12 +10,7 @@ import FactCard from './FactCard.jsx'
 import ErrorCard from './ErrorCard.jsx'
 import withPanel from '../hocs/withPanel.jsx'
 
-/**
- * Контейнер: состояние запроса (loading / data / error) живёт в Redux,
- * компонент только диспатчит fetchCatFact и выбирает данные селектором.
- * Каркас панели (заголовок/подзаголовок) наденет HOC withPanel —
- * export default в конце файла.
- */
+// Контейнер: loading / fact / error берутся из Redux, отмена запроса — при размонтировании.
 function CatFactsPanelBody() {
   const dispatch = useDispatch()
   const { loading, fact, error } = useSelector(selectFactsState)
@@ -25,7 +20,6 @@ function CatFactsPanelBody() {
   const endpoint =
     CAT_FACTS_ENDPOINTS.find((item) => item.id === endpointId) ?? DEFAULT_ENDPOINT
 
-  // Отменяем незавершённый thunk при размонтировании панели.
   useEffect(() => () => abortRef.current?.abort(), [])
 
   const loadFact = useCallback(() => {
@@ -73,7 +67,6 @@ function CatFactsPanelBody() {
   )
 }
 
-// Каркас section.panel + title/subtitle приходят от страницы-обёртки.
 const CatFactsPanel = withPanel(CatFactsPanelBody, { name: 'CatFactsPanel' })
 
 export default CatFactsPanel

@@ -2,10 +2,7 @@ import { submitRegister } from '../slices/authSlice.js'
 import withPanel from '../hocs/withPanel.jsx'
 import withAuthForm from '../hocs/withAuthForm.jsx'
 
-/**
- * Страница регистрации — тот же withAuthForm, что и вход: отличается только
- * список полей, подпись кнопки и подсказка. Вся механика формы общая.
- */
+// Регистрация — тот же withAuthForm, другие только поля и подписи.
 const RegisterBody = withAuthForm(submitRegister, {
   name: 'RegisterBody',
   fields: [

@@ -1,7 +1,5 @@
 /**
- * Слой работы с API кошачьих фактов (https://catfact.ninja).
- *
- * Держим весь HTTP в одном месте: компоненты только вызывают
+ * Весь HTTP слоя catfact.ninja в одном месте: компоненты вызывают
  * fetchRandomFact() и ловят ApiError.
  */
 
@@ -52,7 +50,7 @@ export class ApiError extends Error {
   }
 }
 
-/** HTTP-статус считается успешным, только если он в диапазоне 2xx. */
+// Успешен только 2xx.
 function isSuccessfulStatus(status) {
   return status >= 200 && status <= 299
 }
@@ -77,9 +75,7 @@ export function normalizeFact(payload) {
   throw new ApiError(details)
 }
 
-/**
- * Достаёт человекочитаемое сообщение из тела ошибки API (GitHub/catfact возвращают { message: ... }).
- */
+// Текст ошибки из тела ответа: { message | error | detail } или сырая строка.
 function pickServerError(text) {
   const trimmed = (text || '').trim()
   if (trimmed === '') {
@@ -98,12 +94,8 @@ function pickServerError(text) {
 }
 
 /**
- * Основная функция: делает GET-запрос и возвращает { fact, length }.
- *
- * Бросает ApiError, если:
- *  - статус ответа не 2xx (задача «со звёздочкой»);
- *  - ответ пришёл, но без поля fact;
- *  - запрос не удался на сетевом уровне.
+ * GET-запрос -> { fact, length }. Бросает ApiError при не-2xx,
+ * отсутствии поля fact или сетевой ошибке.
  */
 export async function fetchRandomFact(url = DEFAULT_ENDPOINT.url, { signal } = {}) {
   let response

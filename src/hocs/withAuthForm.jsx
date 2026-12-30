@@ -5,29 +5,19 @@ import { selectAuth } from '../slices/authSlice.js'
 import ErrorCard from '../components/ErrorCard.jsx'
 
 /**
- * HOC «AuthForm»: убирает дублирование между LoginPage и RegisterPage.
+ * HOC формы входа/регистрации: общий каркас form/field, состояние полей,
+ * dispatch экшена, редирект уже вошедшего, ErrorCard и подсказка со ссылкой.
+ * Страница задаёт только поля, подписи и экшен.
  *
- * До HOC обе страницы заново писали одно и то же:
- *   useState для полей формы -> dispatch(thunk) по submit -> «уже вошёл,
- *   уводим с страницы» через <Navigate> -> каркас form/field -> ErrorCard
- *   -> строка-подсказка со ссылкой на соседнюю страницу.
- * Отличались только поля, подписи и сам экшен. HOC забирает каркас и всю
- * механику себе, странице оставляет декларацию полей и экшен.
- *
- * @param {Function} submitAction - (form) => thunk, который валидирует данные
- *        и кладёт пользователя в Redux. Возвращает true при успехе.
+ * @param {Function} submitAction - (form) => thunk, возвращает true при успехе.
  * @param {Object} config
- * @param {Array<Object>} config.fields - описание полей формы:
- *        { key, label, type = 'text', autoComplete } — порядок задаёт порядок
- *        полей в разметке.
+ * @param {Array<Object>} config.fields - поля формы: { key, label, type = 'text', autoComplete }.
  * @param {string} config.submitLabel - текст кнопки.
- * @param {string} [config.redirectTo] - куда уводить уже вошедшего, если на
- *        странице не было гостевого редиректа (по умолчанию '/facts').
- * @param {Function} [config.getRedirectTo] - (location) => string, имеет приоритет
- *        над redirectTo (нужно входу, чтобы вернуть гостя на исходную страницу).
+ * @param {string} [config.redirectTo] - куда уводить вошедшего (по умолчанию '/facts').
+ * @param {Function} [config.getRedirectTo] - (location) => string, приоритетнее redirectTo.
  * @param {string} config.hintText - текст подсказки под формой.
- * @param {{ to: string, text: string }} config.hintLink - ссылка внутри подсказки.
- * @param {string} [config.name] - имя результата для devtools / Fast Refresh.
+ * @param {{ to: string, text: string }} config.hintLink - ссылка в подсказке.
+ * @param {string} [config.name] - имя для devtools / Fast Refresh.
  */
 export default function withAuthForm(submitAction, config) {
   const {
@@ -45,7 +35,7 @@ export default function withAuthForm(submitAction, config) {
     const location = useLocation()
     const { user, error, pending } = useSelector(selectAuth)
 
-    // Начальное состояние собирается из описания полей — его не надо дублировать.
+    // Пустые поля берутся из описания fields, а не дублируются вручную.
     const [form, setForm] = useState(() =>
       fields.reduce((acc, field) => ({ ...acc, [field.key]: '' }), {}),
     )
@@ -53,7 +43,7 @@ export default function withAuthForm(submitAction, config) {
 
     const destination = getRedirectTo ? getRedirectTo(location) : redirectTo
 
-    // Уже вошёл — на страницы входа/регистрации его не пускаем.
+    // Уже вошёл — на вход/регистрацию не пускаем.
     if (user || justSubmitted) {
       return <Navigate to={destination} replace />
     }
@@ -64,8 +54,7 @@ export default function withAuthForm(submitAction, config) {
     const handleSubmit = (event) => {
       event.preventDefault()
       if (dispatch(submitAction(form))) {
-        // Пользователь появился в Redux — сработает <Navigate> выше;
-        // флаг на случай, когда store обновляется тем же рендером.
+        // Флаг-страховка на случай, когда store обновится уже после рендера.
         setJustSubmitted(true)
       }
     }

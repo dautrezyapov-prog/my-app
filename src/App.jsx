@@ -7,10 +7,7 @@ import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import './App.css'
 
-/**
- * Таблица маршрутов. Макет (меню + <Outlet>) общий для всех страниц;
- * /demo — старый «одностраничный» вид, сохранён как /demo.
- */
+// Маршруты: Layout (меню + <Outlet>) общий, /demo — редирект на /facts.
 function App() {
   return (
     <Routes>
