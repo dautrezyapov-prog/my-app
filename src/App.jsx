@@ -5,7 +5,6 @@ import FactsPage from './pages/FactsPage.jsx'
 import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
-import './App.css'
 
 // Маршруты: Layout (меню + <Outlet>) общий, /demo — редирект на /facts.
 function App() {

@@ -3,13 +3,13 @@ export default function FetchFactButton({ onClick, loading }) {
   return (
     <button
       type="button"
-      className="btn"
+      className="btn btn-primary"
       onClick={onClick}
       disabled={loading}
     >
       {loading ? (
         <>
-          <span className="btn__spinner" aria-hidden="true" />
+          <span className="spinner-border spinner-border-sm me-2" aria-hidden="true" />
           Загрузка…
         </>
       ) : (

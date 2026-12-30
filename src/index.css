@@ -1,36 +1,13 @@
+/* Поверх Bootstrap: только то, чего нет в самом фреймворке. */
+
 :root {
-  --bg: #f5f6fa;
-  --panel: #ffffff;
-  --text: #1f2430;
-  --muted: #6b7280;
-  --border: #e2e5ee;
-  --primary: #4f46e5;
-  --primary-hover: #4338ca;
-  --success-bg: #e7f7ec;
-  --success-border: #34a853;
-  --success-text: #14532d;
-  --success-badge: #188038;
-  --error-bg: #fdeaea;
-  --error-border: #d93025;
-  --error-text: #7f1d1d;
-  --error-badge: #c5221f;
-
-  font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
-  color: var(--text);
-  background: var(--bg);
-  -webkit-font-smoothing: antialiased;
-}
-
-* {
-  box-sizing: border-box;
+  /* Совпадаем с --bs-primary, чтобы акцент остался прежним. */
+  --bs-primary-rgb: 79, 70, 229;
+  --bs-link-color-rgb: var(--bs-primary-rgb);
+  --bs-link-hover-color-rgb: 67, 56, 202;
 }
 
 body {
-  margin: 0;
-  min-height: 100vh;
-  background: var(--bg);
-}
-
-#root {
-  min-height: 100vh;
+  background-color: #f5f6fa;
+  -webkit-font-smoothing: antialiased;
 }

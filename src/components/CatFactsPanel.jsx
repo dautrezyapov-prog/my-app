@@ -30,11 +30,14 @@ function CatFactsPanelBody() {
 
   return (
     <>
-      <div className="panel__controls">
-        <label className="field">
-          <span className="field__label">Эндпоинт API</span>
+      <div className="row g-3 align-items-end">
+        <div className="col-12 col-md">
+          <label className="form-label small text-secondary" htmlFor="endpoint">
+            Эндпоинт API
+          </label>
           <select
-            className="field__select"
+            id="endpoint"
+            className="form-select"
             value={endpointId}
             onChange={(event) => setEndpointId(event.target.value)}
             disabled={loading}
@@ -45,20 +48,22 @@ function CatFactsPanelBody() {
               </option>
             ))}
           </select>
-        </label>
+        </div>
 
-        <FetchFactButton onClick={loadFact} loading={loading} />
+        <div className="col-12 col-md-auto">
+          <FetchFactButton onClick={loadFact} loading={loading} />
+        </div>
       </div>
 
-      <div className="panel__results">
-        {loading ? <p className="hint">Запрашиваем данные у {endpoint.url} …</p> : null}
+      <div className="d-flex flex-column gap-3 mt-4">
+        {loading ? <p className="text-secondary small mb-0">Запрашиваем данные у {endpoint.url} …</p> : null}
 
         {!loading ? <FactCard fact={fact?.fact} length={fact?.length} endpoint={endpoint.url} /> : null}
 
         {!loading ? <ErrorCard error={error} endpoint={endpoint.url} /> : null}
 
         {!loading && !fact && !error ? (
-          <p className="hint hint--muted">
+          <p className="small text-secondary border border-dashed rounded p-3 text-center mb-0">
             Здесь появится зелёная плашка с фактом или красная — с текстом ошибки.
           </p>
         ) : null}

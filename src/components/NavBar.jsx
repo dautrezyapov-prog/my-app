@@ -21,35 +21,43 @@ export default function NavBar() {
   }
 
   return (
-    <nav className="nav">
-      <span className="nav__brand">🐱 Cat Facts App</span>
+    <nav className="navbar navbar-expand navbar-light bg-light border-bottom">
+      <div className="container">
+        <span className="navbar-brand mb-0 h1">🐱 Cat Facts App</span>
 
-      <ul className="nav__links">
-        {LINKS.map(({ to, label, end }) => (
-          <li key={to}>
-            <NavLink
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                isActive ? 'nav__link nav__link--active' : 'nav__link'
-              }
-            >
-              {label}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+        <ul className="navbar-nav flex-row gap-3">
+          {LINKS.map(({ to, label, end }) => (
+            <li className="nav-item" key={to}>
+              <NavLink
+                to={to}
+                end={end}
+                className={({ isActive }) =>
+                  isActive ? 'nav-link active fw-semibold' : 'nav-link'
+                }
+              >
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
 
-      {user ? (
-        <span className="nav__user">
-          {user.username}
-          <button type="button" className="nav__logout" onClick={handleLogout}>
-            Выйти
-          </button>
+        <span className="navbar-text ms-auto small">
+          {user ? (
+            <>
+              <span className="me-2">{user.username}</span>
+              <button
+                type="button"
+                className="btn btn-sm btn-outline-primary"
+                onClick={handleLogout}
+              >
+                Выйти
+              </button>
+            </>
+          ) : (
+            <em className="text-secondary">гость</em>
+          )}
         </span>
-      ) : (
-        <span className="nav__user nav__user--guest">гость</span>
-      )}
+      </div>
     </nav>
   )
 }

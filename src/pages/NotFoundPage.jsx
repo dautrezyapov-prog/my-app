@@ -6,11 +6,11 @@ function NotFoundBody() {
 
   return (
     <>
-      <p className="hint">
+      <p className="text-secondary">
         Страница <code>{location.pathname}</code> не найдена. Возможно, кот сел на клавиатуру.
       </p>
-      <p>
-        <Link className="home__link" to="/">
+      <p className="mb-0">
+        <Link className="btn btn-primary" to="/">
           ← Вернуться на главную
         </Link>
       </p>

@@ -61,28 +61,31 @@ export default function withAuthForm(submitAction, config) {
 
     return (
       <>
-        <form className="form" onSubmit={handleSubmit}>
+        <form onSubmit={handleSubmit}>
           {fields.map(({ key, label, type = 'text', autoComplete }) => (
-            <label className="field" key={key}>
-              <span className="field__label">{label}</span>
+            <div className="mb-3" key={key}>
+              <label className="form-label small text-secondary" htmlFor={key}>
+                {label}
+              </label>
               <input
-                className="field__input"
+                id={key}
+                className="form-control"
                 type={type}
                 value={form[key]}
                 onChange={setField(key)}
                 autoComplete={autoComplete}
               />
-            </label>
+            </div>
           ))}
 
-          <button className="btn" type="submit" disabled={pending}>
+          <button className="btn btn-primary" type="submit" disabled={pending}>
             {submitLabel}
           </button>
         </form>
 
         {error ? <ErrorCard error={new Error(String(error))} /> : null}
 
-        <p className="hint">
+        <p className="text-secondary small mt-3 mb-0">
           {hintText} <Link to={hintLink.to}>{hintLink.text}</Link>
           {hintLink.suffix ? ` ${hintLink.suffix}` : ''}
         </p>

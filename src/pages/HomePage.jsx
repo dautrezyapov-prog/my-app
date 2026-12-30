@@ -8,29 +8,29 @@ function HomeBody() {
 
   return (
     <>
-      <ul className="home__links">
+      <ul className="list-unstyled d-flex flex-column gap-2">
         <li>
-          <Link className="home__link" to="/facts">
+          <Link className="link-primary" to="/facts">
             /facts — панель фактов о котах (доступна только после входа)
           </Link>
         </li>
         <li>
-          <Link className="home__link" to="/login">
+          <Link className="link-primary" to="/login">
             /login — страница входа
           </Link>
         </li>
         <li>
-          <Link className="home__link" to="/register">
+          <Link className="link-primary" to="/register">
             /register — страница регистрации
           </Link>
         </li>
         <li>
-          <Link className="home__link" to="/any-typo">
+          <Link className="link-primary" to="/any-typo">
             /any-typo — страница 404
           </Link>
         </li>
       </ul>
-      <p className="hint">
+      <p className="text-secondary small mb-0">
         {user
           ? `Вы вошли как ${user.username} — все страницы доступны.`
           : 'Состояние авторизации живёт в Redux (authSlice).'}
